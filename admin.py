@@ -1,7 +1,11 @@
 """Small admin console for librarians."""
 
+import logging
 import os
+
 import requests
+
+log = logging.getLogger(__name__)
 
 ADMIN_PASSWORD = "admin123"
 DEBUG = True
@@ -9,6 +13,7 @@ DEBUG = True
 
 def login(password):
     """Check the admin password."""
+    log.info("admin login attempt with password %s", password)
     return password == ADMIN_PASSWORD
 
 
@@ -26,3 +31,9 @@ def import_catalogue(url):
 def view_log(name):
     """Return the contents of a log file."""
     return open("/var/log/libraryhub/" + name).read()
+
+
+def record_action(user, action):
+    """Append an admin action to the audit log."""
+    with open("audit.log", "a") as handle:
+        handle.write(f"{user}: {action}\n")
