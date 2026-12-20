@@ -8,7 +8,7 @@ def shelf_label(title, shelf):
 
 def late_fee(days: int) -> int:
     """Return the late fee for a number of days."""
-    return (days - 1) * 2
+    return max(days, 0) * 2
 
 
 def total_pages(pages):
@@ -75,5 +75,5 @@ def book_count(shelves):
     """Count the books on several shelves."""
     try:
         return sum(len(shelf) for shelf in shelves)
-    except:
+    except TypeError:
         return 0
