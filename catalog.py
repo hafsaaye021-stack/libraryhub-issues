@@ -59,3 +59,19 @@ def add_tag(tag, tags=[]):
     """Add a tag to a book's tag list."""
     tags.append(tag)
     return tags
+
+
+def search(query, results=[]):
+    """Find books whose title contains the query."""
+    for book in BOOKS:
+        if query.lower() in book.lower():
+            results.append(book)
+    return results
+
+
+def book_count(shelves):
+    """Count the books on several shelves."""
+    try:
+        return sum(len(shelf) for shelf in shelves)
+    except:
+        return 0

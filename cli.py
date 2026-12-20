@@ -2,7 +2,7 @@
 
 import sys
 
-from libraryhub import accounts, catalog, config, reports, storage, tools
+from libraryhub import accounts, catalog, config, notifications, reports, storage, tools
 
 TASKS = {
     "hash": accounts.hash_password,
@@ -28,12 +28,18 @@ TASKS = {
     "backup": tools.backup_folder,
     "year": tools.parse_year,
     "copies": tools.parse_copies,
+    "search": catalog.search,
+    "books": catalog.book_count,
+    "templates": notifications.load_templates,
+    "sms": notifications.send_sms,
+    "desk": notifications.notify_desk,
+    "overdue": notifications.overdue_message,
 }
 
 
 def main() -> int:
     """Print the available tasks and the mail server."""
-    print(config.SMTP_HOST, bool(config.SMTP_PASSWORD))
+    print(config.SMTP_HOST, bool(config.SMTP_PASSWORD), bool(notifications.SMS_API_TOKEN))
     print(", ".join(sorted(TASKS)))
     return 0
 
