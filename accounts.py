@@ -19,7 +19,7 @@ def new_reset_token() -> str:
 
 def is_admin(role):
     """Tell whether a role is the administrator role."""
-    return role is "admin"
+    return role == "admin"
 
 
 def loan_limit(member_type):
@@ -28,4 +28,6 @@ def loan_limit(member_type):
         limit = 3
     elif member_type == "staff":
         limit = 10
+    else:
+        limit = 1
     return limit
