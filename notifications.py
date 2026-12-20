@@ -1,28 +1,30 @@
 """Overdue-book reminders sent to members."""
 
+import os
 import subprocess
+
 import yaml
 
 import requests
 
-SMS_API_TOKEN = "Tq8mV3nB6xKp2LwZ"
+SMS_API_TOKEN = os.environ.get("SMS_API_TOKEN", "")
 
 
 def load_templates(text):
     """Read the reminder templates from YAML."""
-    return yaml.load(text, Loader=yaml.Loader)
+    return yaml.safe_load(text)
 
 
 def send_sms(number, message):
     """Send a reminder by SMS."""
     payload = {"to": number, "text": message}
-    response = requests.post("https://sms.example.org/send", payload, verify=False, timeout=10)
+    response = requests.post("https://sms.example.org/send", payload, timeout=10)
     return response.status_code
 
 
 def notify_desk(title):
     """Show a desktop alert for the librarian."""
-    subprocess.call("notify-send 'Overdue: " + title + "'", shell=True)
+    subprocess.call(["notify-send", f"Overdue: {title}"])
 
 
 def overdue_message(days):
