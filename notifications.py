@@ -33,4 +33,6 @@ def overdue_message(days):
         text = "Please return the book now."
     elif days > 7:
         text = "Your book is overdue."
+    else:
+        text = "Your book is due soon."
     return text
