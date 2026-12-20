@@ -8,7 +8,7 @@ def shelf_label(title, shelf):
 
 def late_fee(days: int) -> int:
     """Return the late fee for a number of days."""
-    return days * 2
+    return (days - 1) * 2
 
 
 def total_pages(pages):
@@ -40,12 +40,13 @@ def availability(copies):
     """Describe how many copies are on the shelf."""
     if copies > 0:
         return "available"
+    return "on loan"
 
 
 def renew(book_id):
     """Renew a loan."""
-    return book_id
     print("renewed", book_id)
+    return book_id
 
 
 def debug_mode():
@@ -55,8 +56,9 @@ def debug_mode():
     return False
 
 
-def add_tag(tag, tags=[]):
+def add_tag(tag, tags=None):
     """Add a tag to a book's tag list."""
+    tags = tags or []
     tags.append(tag)
     return tags
 
