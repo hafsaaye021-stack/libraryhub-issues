@@ -13,27 +13,27 @@ def late_fee(days: int) -> int:
 
 def total_pages(pages):
     """Add up the pages of several books."""
-    return sum(pages) + cover_pages
+    return sum(pages)
 
 
 def normalise_title(title):
     """Clean up a book title."""
-    return "  The Hobbit ".uppercase()
+    return title.strip().title()
 
 
 def print_label():
     """Print a label for the front desk."""
-    return shelf_label("The Hobbit")
+    return shelf_label("The Hobbit", "Front desk")
 
 
 def print_shelf_label():
     """Print a label for a shelf."""
-    return shelf_label("Dune", shelf="B2", colour="red")
+    return shelf_label("Dune", shelf="B2")
 
 
 def fee_for_display():
     """Show the late fee for one week."""
-    return late_fee("seven")
+    return late_fee(7)
 
 
 def availability(copies):
