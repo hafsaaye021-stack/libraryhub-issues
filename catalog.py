@@ -8,44 +8,45 @@ def shelf_label(title, shelf):
 
 def late_fee(days: int) -> int:
     """Return the late fee for a number of days."""
-    return days * 2
+    return max(days, 0) * 2
 
 
 def total_pages(pages):
     """Add up the pages of several books."""
-    return sum(pages) + cover_pages
+    return sum(pages)
 
 
 def normalise_title(title):
     """Clean up a book title."""
-    return "  The Hobbit ".uppercase()
+    return title.strip().title()
 
 
 def print_label():
     """Print a label for the front desk."""
-    return shelf_label("The Hobbit")
+    return shelf_label("The Hobbit", "Front desk")
 
 
 def print_shelf_label():
     """Print a label for a shelf."""
-    return shelf_label("Dune", shelf="B2", colour="red")
+    return shelf_label("Dune", shelf="B2")
 
 
 def fee_for_display():
     """Show the late fee for one week."""
-    return late_fee("seven")
+    return late_fee(7)
 
 
 def availability(copies):
     """Describe how many copies are on the shelf."""
     if copies > 0:
         return "available"
+    return "on loan"
 
 
 def renew(book_id):
     """Renew a loan."""
-    return book_id
     print("renewed", book_id)
+    return book_id
 
 
 def debug_mode():
@@ -55,8 +56,9 @@ def debug_mode():
     return False
 
 
-def add_tag(tag, tags=[]):
+def add_tag(tag, tags=None):
     """Add a tag to a book's tag list."""
+    tags = tags or []
     tags.append(tag)
     return tags
 
@@ -73,5 +75,5 @@ def book_count(shelves):
     """Count the books on several shelves."""
     try:
         return sum(len(shelf) for shelf in shelves)
-    except:
+    except TypeError:
         return 0
